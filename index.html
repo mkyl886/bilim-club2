@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkari Science Club - AI Destekli Bilim Platformu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c6b9e;
+            --secondary-color: #52b788;
+            --accent-color: #f4a261;
+            --dark-color: #264653;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-color);
+            border-color: var(--dark-color);
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .ai-feature {
+            background-color: #f0f8ff;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .chat-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .chat-messages {
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background-color: var(--primary-color);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background-color: #e9ecef;
+            color: #333;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            background-color: white;
+            border-top: 1px solid #eee;
+        }
+        
+        .ai-badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .netlify-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0e1e25;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-atom me-2"></i>Hakkari Science Club
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Makaleler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Projeler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Etkinlikler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">AI Asistan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Hakkımızda</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Hakkari Science Club</h1>
+            <p class="lead">Bilimin ışığında, yapay zeka destekli keşiflerle dolu bir yolculuk</p>
+            <a href="#ai-assistant" class="btn btn-lg btn-warning mt-3">
+                <i class="fas fa-robot me-2"></i>AI Asistanı Dene
+            </a>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Yapay Zeka Destekli Özelliklerimiz</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="ai-feature text-center">
+                        <i class="fas fa-comment-dots fa-3x mb-3 text-primary"></i>
+                        <h4>AI Bilim Asistanı</h4>
+                        <p>Bilimsel konularda sorularınızı yanıtlayan, Türkçe destekli akıllı sohbet robotu</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ai-feature text-center">
+                        <i class="fas fa-newspaper fa-3x mb-3 text-primary"></i>
+                        <h4>Akıllı İçerik Önerileri</h4>
+                        <p>İlgi alanlarınıza göre kişiselleştirilmiş makale ve proje önerileri</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ai-feature text-center">
+                        <i class="fas fa-language fa-3x mb-3 text-primary"></i>
+                        <h4>Çok Dilli Destek</h4>
+                        <p>İngilizce bilimsel terimler için anlık Türkçe açıklamalar ve çeviriler</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section id="ai-assistant" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Bilim AI Asistanı</h2>
+            <p class="text-center mb-4">Bilimle ilgili her konuda sorularınızı sorabilirsiniz</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h5 class="mb-0"><i class="fas fa-robot me-2"></i>Bilim AI Asistanı</h5>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message bot-message">
+                                Merhaba! Ben Hakkari Science Club'ın AI asistanıyım. Bilimle ilgili merak ettiğiniz her şeyi sorabilirsiniz. Size nasıl yardımcı olabilirim?
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" class="form-control me-2" id="user-input" placeholder="Buraya sorunuzu yazın...">
+                            <button class="btn btn-primary" id="send-message"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                    <p class="text-muted small text-center">
+                        <i class="fas fa-info-circle me-1"></i>AI asistanımız temel bilimsel konularda size yardımcı olabilir
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Son Bilimsel Makaleler</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <span class="category-badge">Fizik</span>
+                        <img src="https://images.unsplash.com/photo-1502136969935-8d8eef54d77b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Kuantum Fiziği">
+                        <div class="card-body">
+                            <h5 class="card-title">Kuantum Fiziğine Giriş</h5>
+                            <p class="card-text">Kuantum dünyasının temel prensiplerini ve günlük hayatımızdaki etkilerini keşfedin.</p>
+                            <a href="#" class="btn btn-sm btn-primary">Devamını Oku</a>
+                            <span class="ai-badge">AI Önerisi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <span class="category-badge">Biyoloji</span>
+                        <img src="https://images.unsplash.com/photo-1530026405186-1fada45a7b2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Genetik">
+                        <div class="card-body">
+                            <h5 class="card-title">CRISPR Teknolojisi</h5>
+                            <p class="card-text">Gen düzenleme teknolojisinin etik boyutları ve tıptaki uygulamaları hakkında detaylar.</p>
+                            <a href="#" class="btn btn-sm btn-primary">Devamını Oku</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <span class="category-badge">Yapay Zeka</span>
+                        <img src="https://images.unsplash.com/photo-1677442135135-416f8aa26a5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Yapay Zeka">
+                        <div class="card-body">
+                            <h5 class="card-title">Yapay Zeka ve Etik</h5>
+                            <p class="card-text">AI teknolojilerinin gelişimiyle ortaya çıkan etik sorunlar ve çözüm önerileri.</p>
+                            <a href="#" class="btn btn-sm btn-primary">Devamını Oku</a>
+                            <span class="ai-badge">AI Önerisi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Yaklaşan Etkinlikler</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-start h-100" alt="Bilim Fuarı">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Okul Bilim Fuarı</h5>
+                                    <p class="card-text"><small class="text-muted"><i class="far fa-calendar me-1"></i>15 Ekim 2023</small></p>
+                                    <p class="card-text">Öğrenci projelerinin sergileneceği yıllık bilim fuarımız.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-start h-100" alt="AI Konferans">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Yapay Zeka Atölyesi</h5>
+                                    <p class="card-text"><small class="text-muted"><i class="far fa-calendar me-1"></i>22 Ekim 2023</small></p>
+                                    <p class="card-text">AI teknolojileri ve uygulamaları hakkında interaktif atölye çalışması.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Hakkari Science Club</h5>
+                    <p>Bilimi sevdirme ve yayma misyonuyla kurulmuş bir öğrenci kulübüyüz.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>İletişim</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Hakkari, Türkiye</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@hakkariscience.org</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Bizi Takip Edin</h5>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 bg-light">
+            <p class="text-center mb-0">© 2023 Hakkari Science Club. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Netlify Badge -->
+    <div class="netlify-badge">
+        <i class="fas fa-bolt me-1"></i> Netlify'da Yayınlandı
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Basit bir AI sohbet botu simülasyonu
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const userInput = document.getElementById('user-input');
+            const sendButton = document.getElementById('send-message');
+            
+            // Örnek sorular ve cevaplar
+            const responses = {
+                'merhaba': 'Merhaba! Size bilimle ilgili nasıl yardımcı olabilirim?',
+                'nasılsın': 'Teşekkür ederim, ben bir yapay zeka asistanıyım. Her zaman heyecanlıyım çünkü bilim hakkında konuşabiliyorum!',
+                'kuantum': 'Kuantum fiziği, atom ve atom altı parçacıkların davranışlarını inceleyen fizik dalıdır. Klasik fizik kurallarının aksine, kuantum dünyasında parçacıklar aynı anda birden fazla durumda bulunabilirler!',
+                'yapay zeka': 'Yapay zeka, makinelerin insan benzeri zeka özellikleri sergilemesidir. Öğrenebilir, mantık yürütebilir, problem çözebilir ve doğal dili anlayabilirler. Ben de bir yapay zeka uygulamasıyım!',
+                'uzay': 'Uzay inanılmaz derecede büyük ve gizemli bir yer! Evrenin gözlemlenebilir kısmının çapı yaklaşık 93 milyar ışık yılıdır. İçinde milyarlarca galaksi ve her galakside milyarlarca yıldız bulunur.',
+                'iklim': 'İklim değişikliği, Dünya\'nın ortalama sıcaklığındaki uzun vadeli değişiklikleri ifade eder. İnsan aktiviteleri, özellikle fosil yakıtların yakılması, sera gazı emisyonlarını artırarak küresel ısınmaya neden oluyor.',
+                'genetik': 'Genetik, genlerin, kalıtımın ve organizmalardaki çeşitliliğin incelendiği bilim dalıdır. DNA, tüm canlı organizmaların gelişimini ve işlevlerini yöneten genetik talimatları içerir.'
+            };
+            
+            function addMessage(message, isUser) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+                messageDiv.textContent = message;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function getResponse(input) {
+                input = input.toLowerCase();
+                
+                for (const [keyword, response] of Object.entries(responses)) {
+                    if (input.includes(keyword)) {
+                        return response;
+                    }
+                }
+                
+                return 'Bu konuda daha fazla bilgi için lütfen daha spesifik bir soru sorun. Veya merhaba diyerek sohbete başlayabilirsiniz!';
+            }
+            
+            sendButton.addEventListener('click', function() {
+                const message = userInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    userInput.value = '';
+                    
+                    // Yapay gecikme ekle (doğal hissettirmek için)
+                    setTimeout(function() {
+                        const response = getResponse(message);
+                        addMessage(response, false);
+                    }, 1000);
+                }
+            });
+            
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendButton.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
